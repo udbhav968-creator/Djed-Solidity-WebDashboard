@@ -129,6 +129,7 @@ export const getCoinDetails = async (
       percentReserveRatio = "∞";
     } else {
       console.error("Failed to fetch reserve ratio", error);
+      throw error;
     }
   }
   return {
