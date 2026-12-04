@@ -167,13 +167,16 @@ export default function ReserveCoin() {
           amountSC: 0
         });
         const { f } = calculateTxFees(data.totalUnscaled, systemParams?.feeUnscaled, 0);
-        const isRatioAboveMinimum = isRatioAboveMin({
-          totalScSupply: BigNumber.from(coinsDetails?.unscaledNumberSc || 0),
-          scPrice: BigNumber.from(futureSCPrice || 0),
-          reserveBc: BigNumber.from(coinsDetails?.unscaledReserveBc || 0).sub(
-            BigNumber.from(data.totalUnscaled).sub(f)
-          )
-        });
+        const isRatioAboveMinimum =
+          futureSCPrice !== undefined && futureSCPrice !== null
+            ? isRatioAboveMin({
+                totalScSupply: BigNumber.from(coinsDetails?.unscaledNumberSc || 0),
+                scPrice: BigNumber.from(futureSCPrice),
+                reserveBc: BigNumber.from(coinsDetails?.unscaledReserveBc || 0).sub(
+                  BigNumber.from(data.totalUnscaled).sub(f)
+                )
+              })
+            : false;
 
         setTradeData(data);
         if (!isWalletConnected) {
